@@ -1,0 +1,7 @@
+[package]
+name = "x20250920083509_stackmemparser_lib_os_common"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+fbs = { package = "x20250920083509_stackmemparser_lib_seri_fbs", path = "../fbs" }

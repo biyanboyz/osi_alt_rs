@@ -1,0 +1,9 @@
+[package]
+name = "x20250920083509_stackmemparser_lib_seri_fbs"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+serde = { version = "*", features = ["derive"] }
+serde_json = "*"
+planus = "1.2.0"

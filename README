@@ -1,0 +1,9 @@
+Part of much much larger unfinished projects.
+
+If PANDA provided OSI/Libosi enables to you to have introspection towards what Linux processes lives in the memory (similar to Volatility), this enables the same but its written in Rust
+
+Requirements:
+- Linux kernel compiled with DWARF informations. One might use Linux From Scratch guides, this was tested with 4.15.3 version
+- Use Panda kernelinfo_gdb towards that Linux kernel https://github.com/panda-re/panda/tree/dev/panda/plugins/osi_linux/utils/kernelinfo_gdb This is to achieve the kernelinfo file to be used
+- By implementing the MemReader trait, one can retrieve memory like from Panda using virt_memory_read or from a file (PANDA/QEMU monitor of dump-guest-memory command can be used here supposedly)
+- From that Linux memory dump, this library then can list what processes is being run on that point of time

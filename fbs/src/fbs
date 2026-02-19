@@ -1,0 +1,88 @@
+table RootValue{ type_one: [RootType] (required); }
+union RootType{ ComRespValue, ComRecvValue }
+table Process{
+	taskd_one: [uint64] (required);
+  pid_one: [int32] (required);
+  ppid_one: [int32] (required);
+  ctime_one: [uint64] (required);
+  name_maybe_one: [string] (required);
+}
+table CommonMemoryRead{
+  address_one: [uint64] (required);
+  len_one: [uint64] (required);
+}
+
+table ComRecvValue{ type_one: [ComRecvType] (required); }
+union ComRecvType{ 
+  ComRecvTypeCbValue, ComRecvTypeCpuRegisters, ComRecvTypeTaskdValue, 
+  ComRecvTypeModmapValue, ComRecvTypeMemRead,
+  ComRecvTypeFinish,
+}
+table ComRecvTypeCpuRegisters{ value: [uint64] (required); }
+table ComRecvTypeMemRead{ error_one: [string] (required); }
+table ComRecvTypeCbValue{ type_one: [ComRecvTypeCbType] (required); }
+union ComRecvTypeCbType{ ComRecvTypeCbTypeExec, ComRecvTypeCbTypeMemread }
+table ComRecvTypeCbTypeExec{
+  is_insn_one: [bool] (required);
+  details_one: [ComRecvTypeCbTypeDetails] (required);
+}
+table ComRecvTypeCbTypeMemread{
+  is_phys_one: [bool] (required);
+  details_one: [ComRecvTypeCbTypeDetails] (required);
+	read_one: [CommonMemoryRead] (required);
+}
+table ComRecvTypeCbTypeDetails{
+  pc_one: [uint64] (required);
+  nth_one: [uint64] (required);
+  rr_one: [uint64] (required);
+}
+table ComRecvTypeModmapValue{ type_one: [ComRecvTypeModmapType] (required); }
+union ComRecvTypeModmapType{ ComRecvTypeModmapTypeData, ComRecvTypeModmapTypeFinish }
+table ComRecvTypeModmapTypeData{
+  kind_one: [ComRecvTypeModmapKind] (required);
+  modd_one: [uint64] (required);
+  base_one: [uint64] (required);
+  base_end_one: [uint64] (required);
+}
+table ComRecvTypeModmapTypeFinish{}
+table ComRecvTypeModmapKind{ value_one: [ComRecvTypeModmapKindValue] (required); }
+union ComRecvTypeModmapKindValue{ ComRecvTypeModmapKindStack, ComRecvTypeModmapKindHeap, ComRecvTypeModmapKindFile, ComRecvTypeModmapKindUnknown }
+table ComRecvTypeModmapKindStack{}
+table ComRecvTypeModmapKindHeap{}
+table ComRecvTypeModmapKindFile{ name_maybe: [string] (required); }
+table ComRecvTypeModmapKindUnknown{}
+table ComRecvTypeTaskdValue{ type_one: [ComRecvTypeTaskdType] (required); }
+union ComRecvTypeTaskdType{ ComRecvTypeTaskdTypeUpdated, ComRecvTypeTaskdTypeSame, ComRecvTypeTaskdTypeNone }
+table ComRecvTypeTaskdTypeUpdated{}
+table ComRecvTypeTaskdTypeSame{}
+table ComRecvTypeTaskdTypeNone{}
+table ComRecvTypeFinish{}
+
+table ComRespValue{ type_one: [ComRespType] (required); }
+union ComRespType{ 
+  ComRespTypeCb, ComRespTypeCpuRegisters, 
+  ComRespTypeTaskd, ComRespTypeModmapValue, ComRespTypeMemread, 
+  ComRespTypeNext, ComRespTypeBreak
+}
+table ComRespTypeCb{
+  exec_block_one: [bool] (required);
+  exec_insn_one: [bool] (required);
+  memread_virt_one: [bool] (required);
+  memread_phys_one: [bool] (required);
+}
+table ComRespTypeCpuRegisters{}
+table ComRespTypeTaskd{}
+table ComRespTypeMemread{ is_virt_one: [bool] (required); read_one: [CommonMemoryRead] (required); }
+table ComRespTypeNext{}
+table ComRespTypeBreak{}
+table ComRespTypeModmapValue{ type_one: [ComRespTypeModmapType] (required); }
+union ComRespTypeModmapType{
+	ComRespTypeModmapTypeStart,
+  ComRespTypeModmapTypeRetrieve,
+  ComRespTypeModmapTypeNext, 
+  ComRespTypeModmapTypeBreak
+}
+table ComRespTypeModmapTypeStart{}
+table ComRespTypeModmapTypeRetrieve{}
+table ComRespTypeModmapTypeNext{}
+table ComRespTypeModmapTypeBreak{}
